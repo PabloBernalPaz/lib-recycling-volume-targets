@@ -1,0 +1,45 @@
+parameter,value,unit
+M_NCM,0.49695,t/pack
+CF_Pyro,21151184.47768244,USD/yr
+CF_Hydro,16704812.99054183,USD/yr
+CC,47591.69538596165,USD/yr
+CR_Pyro_NCM,117.6262777789229,USD/t pack
+CR_Hydro_NCM,457.1059600687233,USD/t pack
+Fee_NCM,1318.951682388522,USD/t pack
+theta_Li,0.02170940683576858,-
+theta_Co,0.06006494039808935,-
+theta_Ni,0.05982033065998775,-
+theta_Mn,0.05599320746593985,-
+theta_Cu,0.07327680669544921,-
+theta_Al,0.1178939026246105,-
+theta_Steel,0.187512821300423,-
+theta_Graphite,0.1600581626138788,-
+eta_Pyro_Li,0.0,-
+eta_Pyro_Co,0.95,-
+eta_Pyro_Ni,0.9500000000000001,-
+eta_Pyro_Mn,0.0,-
+eta_Pyro_Cu,0.95,-
+eta_Pyro_Al,0.0,-
+eta_Pyro_Steel,0.0,-
+eta_Pyro_Graphite,0.0,-
+eta_Hydro_Li,0.829910847151151,-
+eta_Hydro_Co,0.9309999999999998,-
+eta_Hydro_Ni,0.9309999999999999,-
+eta_Hydro_Mn,0.9309999999999999,-
+eta_Hydro_Cu,0.9,-
+eta_Hydro_Al,0.9,-
+eta_Hydro_Steel,0.9,-
+eta_Hydro_Graphite,0.855,-
+lambda_Pyro_Water [L/t],4667.070856601519,
+lambda_Pyro_CO2 [kg/t],1145.700954631571,
+lambda_Pyro_GHG [kg CO2e/t],1161.736988728782,
+lambda_Pyro_Energy [MJ/t],3810.835577595126,
+lambda_Pyro_NOx [g/t],636.4139578364932,
+lambda_Pyro_SOx [g/t],817.8992443296606,
+lambda_Hydro_Water [L/t],10847.27235615567,
+lambda_Hydro_CO2 [kg/t],1584.380256335764,
+lambda_Hydro_GHG [kg CO2e/t],1698.804877886395,
+lambda_Hydro_Energy [MJ/t],23209.10739365752,
+lambda_Hydro_NOx [g/t],2034.404150527119,
+lambda_Hydro_SOx [g/t],2138.311717478823,
+psi_NCM_per_centre,603.6824630244491,packs/yr

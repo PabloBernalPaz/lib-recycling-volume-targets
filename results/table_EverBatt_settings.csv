@@ -1,0 +1,12 @@
+Setting,Value used in this study
+Model version,"EverBatt 2023 (Argonne National Laboratory); all costs, recoveries and environmental factors from the same release"
+Feedstock,"End-of-life battery packs (EverBatt ""End-of-life battery: pack""); all masses on a pack basis"
+Chemistries,"NCM811 (base), NCM622 and NCM111 (scenarios), LFP; EverBatt default compositions"
+Plant scale,"4,000 t pack/yr per technology (EverBatt throughput); 24 h/d (20 h processing), 320 d/yr"
+Pyrometallurgical route (generic pyro),"Hopper, conveyors, smelter, gas treatment, granulator, leaching tank, solvent extraction (x3), electrowinning, water treatment. Products: Cu metal, Co2+ and Ni2+ compounds. Li, Mn, Al, Fe, P to slag; organics burned"
+Hydrometallurgical route (pre-treatment + generic hydro),"Pre-treatment: hopper, crusher, vibrating screen, heat-treatment furnace, cyclone, eddy-current separator, air classifier, gas treatment (products: black mass, Al, Cu, steel). Recovery plant: leaching, mixing, filter press, solvent extraction (x3), evaporator, precipitation, centrifuge, dryer, water treatment (products: crude Li2CO3, Co2+/Ni2+/Mn2+ compounds, graphite)"
+Excluded EverBatt options,"Direct recycling route; lithium recovery from slag (optional unit in EverBatt, not active by default)"
+Geography,"EverBatt location presets U.S., China, Korea (regional electricity mix, labour and capital factors)"
+Cost basis,"Dollar year 2022 (set in ""CM Rec Par."" C7); 10 % interest rate for CapEx amortization (""CM Rec Par."" C9, EverBatt default); 10-yr plant life (""CM Rec Par."" BC23/CC23 and ""Preproc. Par."" AC12, EverBatt default); ACC = annualized capital; FCOP = labour, maintenance, insurance, overhead; VCOP = reagents, utilities, consumables, effluent disposal, packaging"
+Environmental basis,"EverBatt 2023 output per kg feedstock processed (energy, water, CO2, NOx, SOx); no allocation to co-products"
+Product valuation,"Li as crude Li2CO3 (50 % of battery-grade price); Co, Ni, Mn as salts in product; Cu metal / Cu scrap; Al and steel scrap; graphite"

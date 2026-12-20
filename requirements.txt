@@ -1,0 +1,8 @@
+# Python >= 3.10
+gurobipy>=11        # the free size-limited licence installed with pip is enough for this model
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+SALib>=1.4.7
+openpyxl>=3.1
+jupyterlab>=4       # or any Jupyter front end

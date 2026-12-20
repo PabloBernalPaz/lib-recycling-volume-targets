@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article and this software/data deposit."
+title: "Code and data for: Volume-Based Recycling Targets and Technology Choice: A Chemistry–Technology-Disaggregated Optimization Model for Lithium-Ion Battery Recycling"
+version: 1.0.0
+date-released: 2026-12-20
+license: MIT
+type: software
+authors:
+  - family-names: Bernal
+    given-names: Pablo
+    affiliation: "LUT University; Universidad Católica del Norte"
+    orcid: "https://orcid.org/0009-0008-2107-4347"
+  - family-names: Herrera-León
+    given-names: Sebastián
+    affiliation: "Universidad de O'Higgins"
+    orcid: "https://orcid.org/0000-0003-3315-9272"
+  - family-names: Miranda-González
+    given-names: Pablo
+    affiliation: "Universidad Católica del Norte"
+    orcid: "https://orcid.org/0000-0003-4885-4200"
+  - family-names: Rahimpour
+    given-names: Saeed
+    affiliation: "LUT University; Flemish Institute for Technological Research (VITO)"
+    orcid: "https://orcid.org/0000-0003-3430-0741"
+keywords:
+  - lithium-ion battery recycling
+  - mixed-integer linear programming
+  - multi-objective optimization
+  - recycling targets
+  - EverBatt

@@ -1,0 +1,67 @@
+preset,mode,scheme,rho_star
+US,eq,Water @ 20%,0.1
+US,eq,Water @ 40%,0.1
+US,eq,Water @ 60%,0.1
+US,eq,Water @ 80%,0.1
+US,eq,CO2 @ 20%,0.1
+US,eq,CO2 @ 40%,0.1
+US,eq,CO2 @ 60%,0.1
+US,eq,CO2 @ 80%,0.1
+US,eq,Energy @ 20%,0.1
+US,eq,Energy @ 40%,0.1
+US,eq,Energy @ 60%,0.1
+US,eq,Energy @ 80%,0.1
+US,eq,NOx @ 20%,0.1
+US,eq,NOx @ 40%,0.1
+US,eq,NOx @ 60%,0.1
+US,eq,NOx @ 80%,0.1
+US,eq,SOx @ 20%,0.1
+US,eq,SOx @ 40%,0.1
+US,eq,SOx @ 60%,0.1
+US,eq,SOx @ 80%,0.1
+US,eq,CO2+Energy @ 30% each,0.1
+US,eq,CO2+Energy @ 40% each,0.1
+China,eq,Water @ 20%,0.1
+China,eq,Water @ 40%,0.1
+China,eq,Water @ 60%,0.1
+China,eq,Water @ 80%,0.1
+China,eq,CO2 @ 20%,0.1
+China,eq,CO2 @ 40%,0.1
+China,eq,CO2 @ 60%,0.1
+China,eq,CO2 @ 80%,0.1
+China,eq,Energy @ 20%,0.1
+China,eq,Energy @ 40%,0.1
+China,eq,Energy @ 60%,0.1
+China,eq,Energy @ 80%,0.1
+China,eq,NOx @ 20%,0.1
+China,eq,NOx @ 40%,0.1
+China,eq,NOx @ 60%,0.1
+China,eq,NOx @ 80%,0.1
+China,eq,SOx @ 20%,0.1
+China,eq,SOx @ 40%,0.1
+China,eq,SOx @ 60%,0.1
+China,eq,SOx @ 80%,0.1
+China,eq,CO2+Energy @ 30% each,0.1
+China,eq,CO2+Energy @ 40% each,0.1
+Korea,eq,Water @ 20%,0.1
+Korea,eq,Water @ 40%,0.1
+Korea,eq,Water @ 60%,0.1
+Korea,eq,Water @ 80%,0.1
+Korea,eq,CO2 @ 20%,0.1
+Korea,eq,CO2 @ 40%,0.1
+Korea,eq,CO2 @ 60%,0.1
+Korea,eq,CO2 @ 80%,0.1
+Korea,eq,Energy @ 20%,0.1
+Korea,eq,Energy @ 40%,0.1
+Korea,eq,Energy @ 60%,0.1
+Korea,eq,Energy @ 80%,0.1
+Korea,eq,NOx @ 20%,0.1
+Korea,eq,NOx @ 40%,0.1
+Korea,eq,NOx @ 60%,0.1
+Korea,eq,NOx @ 80%,0.1
+Korea,eq,SOx @ 20%,0.1
+Korea,eq,SOx @ 40%,0.1
+Korea,eq,SOx @ 60%,0.1
+Korea,eq,SOx @ 80%,0.1
+Korea,eq,CO2+Energy @ 30% each,0.1
+Korea,eq,CO2+Energy @ 40% each,0.1

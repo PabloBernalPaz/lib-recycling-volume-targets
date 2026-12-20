@@ -1,0 +1,14 @@
+python: 3.14.7
+platform: Windows-11-10.0.26300-SP0
+processor: Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+workers: 32
+gurobi: 14.0.0
+QUICK: False
+main_mode: eq
+MIP_GAP: 0.0001
+run_time_s: 41
+numpy: 2.5.2
+pandas: 3.0.5
+matplotlib: 3.11.1
+SALib: 1.6.0
+openpyxl: 3.1.5

@@ -1,0 +1,17 @@
+parameter,value,unit,description,source,refs
+M_NCM,0.449109,t/pack,Mass of one end-of-life NCM811 pack (100 kWh),"EverBatt 2023, sheet 'Man Par.' (BatPaC pack design: 400 cells x cell mass + pack components)",dai2019everbatt
+M_LFP,0.600309,t/pack,Mass of one end-of-life LFP pack (100 kWh),"EverBatt 2023, sheet 'Man Par.' (BatPaC pack design)",dai2019everbatt
+CTC,0.1130157070209974,USD/(t km),"Transport cost, collection centre -> recycling plant (hazardous goods)","EverBatt 2023, sheet 'Geographic Par.': medium-duty hazmat truck rate (USD/mile) / payload 4 short tons ('Col&Trans Par.'!C36) x 1.1 packaging weight (Korea: 0.6 USD/mile)",dai2019everbatt
+CTP,0.09417975585083115,USD/(t km),"Transport cost, recycling plant -> consumption point (non-hazardous goods)","EverBatt 2023, sheet 'Geographic Par.': medium-duty non-hazardous truck rate (USD/mile) / 4 short tons x 1.1 (Korea: 0.5 USD/mile)",dai2019everbatt
+C_pack,588.8961368413424,USD/t pack,Hazardous-goods packaging cost for end-of-life packs,"EverBatt 2023, 'Col&Trans Par.'!F50",dai2019everbatt
+CF_Pyro,21124402.42958,USD/yr,Fixed annual cost of the Pyro plant = annualised capital cost (ACC) + fixed cost of production (FCOP),"EverBatt 2023, 'CM Rec Par.' ACC (BC195) + fixed costs (BC193); run with 50/50 mass mix NCM811+LFP, 4,000 t/yr, USD 2022. ACC/FCOP split in data/everbatt2023/everbatt2023_runs_raw.json",dai2019everbatt
+CF_Hydro,16652333.40211936,USD/yr,Fixed annual cost of the Hydro route = ACC + FCOP of the hydrometallurgical plant plus pre-processing,"EverBatt 2023, 'CM Rec Par.' (CC195, CC193) + 'Preproc. Par.' (AC193, AC191); same run",dai2019everbatt
+CC,50365.30522725967,USD/yr,Annual cost of opening and operating one collection centre,"Rosenberg et al. (2023), Table 4: 320,000 EUR/yr per 6,250 packs, scaled linearly to 1,168 packs per centre, x 1.053 USD/EUR (2022), x EverBatt regional equipment factor (Korea: 0.8)",rosenberg2023dynamic;dai2019everbatt
+Q,4000.0,t/yr,Processing capacity of each technology (plant size),"EverBatt 2023 plant throughput; within the plant sizes modelled by Rosenberg et al. (2023): 2,500-10,000 t/yr",rosenberg2023dynamic;dai2019everbatt
+CR_Pyro_NCM,124.1175647800033,USD/t pack,"Variable processing cost, NCM in Pyro (excludes battery purchase)","EverBatt 2023 VCOP of the pyro plant ('CM Rec Par.' BD477) without battery cost / 4,000 t",dai2019everbatt
+CR_Hydro_NCM,408.6732889150136,USD/t pack,"Variable processing cost, NCM in Hydro (excludes battery purchase)","EverBatt 2023 VCOP of the hydro plant (CD477) + pre-processing (AD443), without battery cost / 4,000 t",dai2019everbatt
+CR_Pyro_LFP,80.87992028010929,USD/t pack,"Variable processing cost, LFP in Pyro (excludes battery purchase)",As CR_Pyro_NCM,dai2019everbatt
+CR_Hydro_LFP,99.9468645066343,USD/t pack,"Variable processing cost, LFP in Hydro (excludes battery purchase)",As CR_Hydro_NCM,dai2019everbatt
+Fee_NCM,804.9445957912563,USD/t pack,"Battery purchase price paid by the recycler (+) or gate fee received (-), NCM","EverBatt 2023 'Preproc. Par.'!C95 rule: 30% of the contained Co+Ni value at current prices (dailymetalprice.com, 17 Dec 2026)",dailymetalprice2026;dai2019everbatt
+Fee_LFP,-2000.0,USD/t pack,"Battery purchase price (+) or gate fee received (-), LFP",EverBatt 2023 'Preproc. Par.'!C95: -2 USD/kg (recycler is paid),dai2019everbatt
+DollarYear,2022.0,year,Currency year of all EverBatt-derived costs,EverBatt 2023 'CM Rec Par.'!C7,dai2019everbatt

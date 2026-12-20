@@ -1,0 +1,97 @@
+preset,tech,item,USD_per_yr,USD_per_t
+US,Pyro,"ACC (annualized capital, 10 %, 10 yr)",17240936.671581898,
+US,Pyro,"FCOP (labor, maintenance, insurance, overhead)",14150820.335327579,
+US,Pyro,C_F = ACC + FCOP,31391757.006909475,
+US,Pyro,"C_R NCM (VCOP, USD/t pack)",,151.4051773734012
+US,Pyro,"C_R LFP (VCOP, USD/t pack)",,113.7859936032276
+US,Hydro,"ACC (annualized capital, 10 %, 10 yr)",11342944.254262105,
+US,Hydro,"FCOP (labor, maintenance, insurance, overhead)",19443942.128638312,
+US,Hydro,C_F = ACC + FCOP,30786886.382900417,
+US,Hydro,"C_R NCM (VCOP, USD/t pack)",,415.2302817931944
+US,Hydro,"C_R LFP (VCOP, USD/t pack)",,111.9847969460463
+US,-,Battery fee NCM (USD/t pack),,804.9445957912563
+US,-,Battery fee LFP (USD/t pack),,-2000.0
+US,-,Hazmat packaging (USD/t),,588.8961368413424
+US,-,CC operating cost (USD/yr per CC),62956.63153407459,
+US,pyro_cm,EverBatt ACC,17240936.671581898,
+US,pyro_cm,EverBatt FCOP,14150820.335327579,
+US,pyro_cm,EverBatt VCOP,530382.3419532577,
+US,pyro_cm,EverBatt TCI,109478426.05669685,
+US,pyro_cm,EverBatt FCI,105938092.34373976,
+US,pyro_cm,EverBatt WC,3540333.7129570795,
+US,hydro_cm,EverBatt ACC,8168145.705611318,
+US,hydro_cm,EverBatt FCOP,10685519.182571204,
+US,hydro_cm,EverBatt VCOP,855373.4007553842,
+US,hydro_cm,EverBatt TCI,52462647.88724759,
+US,hydro_cm,EverBatt FCI,50189719.417302296,
+US,hydro_cm,EverBatt WC,2272928.4699453004,
+US,pre,EverBatt ACC,3174798.5486507863,
+US,pre,EverBatt FCOP,8758422.946067106,
+US,pre,EverBatt VCOP,199056.75672309747,
+US,pre,EverBatt TCI,21000478.59661835,
+US,pre,EverBatt FCI,19507762.729278598,
+US,pre,EverBatt WC,1492715.867339753,
+China,Pyro,"ACC (annualized capital, 10 %, 10 yr)",10516971.36966496,
+China,Pyro,"FCOP (labor, maintenance, insurance, overhead)",4711774.390330932,
+China,Pyro,C_F = ACC + FCOP,15228745.759995893,
+China,Pyro,"C_R NCM (VCOP, USD/t pack)",,120.7837867568607
+China,Pyro,"C_R LFP (VCOP, USD/t pack)",,76.23280790385373
+China,Hydro,"ACC (annualized capital, 10 %, 10 yr)",6919195.9950998835,
+China,Hydro,"FCOP (labor, maintenance, insurance, overhead)",4016958.480594649,
+China,Hydro,C_F = ACC + FCOP,10936154.475694533,
+China,Hydro,"C_R NCM (VCOP, USD/t pack)",,406.4955188616109
+China,Hydro,"C_R LFP (VCOP, USD/t pack)",,96.08459852705593
+China,-,Battery fee NCM (USD/t pack),,804.9445957912563
+China,-,Battery fee LFP (USD/t pack),,-2000.0
+China,-,Hazmat packaging (USD/t),,588.8961368413424
+China,-,CC operating cost (USD/yr per CC),38403.5452357855,
+China,pyro_cm,EverBatt ACC,10516971.36966496,
+China,pyro_cm,EverBatt FCOP,4711774.390330932,
+China,pyro_cm,EverBatt VCOP,394033.1893214288,
+China,pyro_cm,EverBatt TCI,66260200.58213869,
+China,pyro_cm,EverBatt FCI,64622236.32968126,
+China,pyro_cm,EverBatt WC,1637964.2524574278,
+China,hydro_cm,EverBatt ACC,4982568.880422904,
+China,hydro_cm,EverBatt FCOP,2599738.726876813,
+China,hydro_cm,EverBatt VCOP,809868.8355442833,
+China,hydro_cm,EverBatt TCI,31503306.02155312,
+China,hydro_cm,EverBatt FCI,30615728.8445544,
+China,hydro_cm,EverBatt WC,887577.1769987231,
+China,pre,EverBatt ACC,1936627.1146769791,
+China,pre,EverBatt FCOP,1417219.7537178362,
+China,pre,EverBatt VCOP,195291.39923305062,
+China,pre,EverBatt TCI,12290694.875777246,
+China,pre,EverBatt FCI,11899735.264859943,
+China,pre,EverBatt WC,390959.6109173039,
+Korea,Pyro,"ACC (annualized capital, 10 %, 10 yr)",13792749.33726552,
+Korea,Pyro,"FCOP (labor, maintenance, insurance, overhead)",7331653.09231448,
+Korea,Pyro,C_F = ACC + FCOP,21124402.42958,
+Korea,Pyro,"C_R NCM (VCOP, USD/t pack)",,124.1175647800033
+Korea,Pyro,"C_R LFP (VCOP, USD/t pack)",,80.87992028010929
+Korea,Hydro,"ACC (annualized capital, 10 %, 10 yr)",9074355.403409684,
+Korea,Hydro,"FCOP (labor, maintenance, insurance, overhead)",7577977.9987096805,
+Korea,Hydro,C_F = ACC + FCOP,16652333.402119365,
+Korea,Hydro,"C_R NCM (VCOP, USD/t pack)",,408.6732889150136
+Korea,Hydro,"C_R LFP (VCOP, USD/t pack)",,99.9468645066343
+Korea,-,Battery fee NCM (USD/t pack),,804.9445957912563
+Korea,-,Battery fee LFP (USD/t pack),,-2000.0
+Korea,-,Hazmat packaging (USD/t),,588.8961368413424
+Korea,-,CC operating cost (USD/yr per CC),50365.30522725967,
+Korea,pyro_cm,EverBatt ACC,13792749.33726552,
+Korea,pyro_cm,EverBatt FCOP,7331653.09231448,
+Korea,pyro_cm,EverBatt VCOP,409994.9701202252,
+Korea,pyro_cm,EverBatt TCI,87042085.73474135,
+Korea,pyro_cm,EverBatt FCI,84750473.87499182,
+Korea,pyro_cm,EverBatt WC,2291611.8597495295,
+Korea,hydro_cm,EverBatt ACC,6534516.564489055,
+Korea,hydro_cm,EverBatt FCOP,4561334.7293771645,
+Korea,hydro_cm,EverBatt VCOP,816206.1397768017,
+Korea,hydro_cm,EverBatt TCI,41445916.54383815,
+Korea,hydro_cm,EverBatt FCI,40151775.53384184,
+Korea,hydro_cm,EverBatt WC,1294141.0099963127,
+Korea,pre,EverBatt ACC,2539838.838920629,
+Korea,pre,EverBatt FCOP,3016643.2693325155,
+Korea,pre,EverBatt VCOP,201034.16706649438,
+Korea,pre,EverBatt TCI,16268306.262903526,
+Korea,pre,EverBatt FCI,15606210.18342288,
+Korea,pre,EverBatt WC,662096.0794806458,

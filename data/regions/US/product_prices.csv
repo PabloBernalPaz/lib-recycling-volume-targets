@@ -1,0 +1,9 @@
+material,Pyro_USD_per_kg,Hydro_USD_per_kg,commercial_form,source,price_date,refs
+Li,35.93101245608432,35.93101245608432,"crude Li2CO3, valued per kg of contained Li","Crude Li2CO3 = 50% of battery-grade price (EverBatt ratio 8.57/17.14); battery-grade Li2CO3 13,500 USD/t (dailymetalprice.com, 17 Dec 2026; SMM China, 99.5% min); 6.75 USD/kg Li2CO3 / 0.18786 kg Li/kg",2026-12-17,dailymetalprice2026;dai2019everbatt
+Co,49.585,49.585,"Co2+ in product, valued at Co metal price","Co 49,585 USD/t (dailymetalprice.com, 17 Dec 2026)",2026-12-17,dailymetalprice2026;dai2019everbatt
+Ni,15.05525,15.05525,"Ni2+ in product, valued at Ni metal price","Ni 15,055.25 USD/t (dailymetalprice.com, 17 Dec 2026)",2026-12-17,dailymetalprice2026;dai2019everbatt
+Mn,3.15,3.15,"Mn2+ in product, per kg Mn",EverBatt 2023 default ('Mn2+ in product'); no open dated market price for battery-grade MnSO4,,dai2019everbatt
+Cu,11.90981,11.497701232922733,Pyro: Cu metal; Hydro: Cu scrap from pre-processing,"Pyro: Cu 11,909.81 USD/t (dailymetalprice.com, 17 Dec 2026); Hydro: 96.5% of Cu metal (EverBatt ratio 7.11/7.37)",2026-12-17,dailymetalprice2026;dai2019everbatt
+Al,1.1174777856,1.1174777856,Al scrap,EverBatt 2023 default,,dai2019everbatt
+Steel,0.3272,0.3272,steel scrap,EverBatt 2023 default,,dai2019everbatt
+Graphite,0.2,0.2,recovered graphite,EverBatt 2023 default,,dai2019everbatt

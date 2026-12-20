@@ -1,0 +1,14 @@
+{
+  "title": "Code and data for: Volume-Based Recycling Targets and Technology Choice: A Chemistry–Technology-Disaggregated Optimization Model for Lithium-Ion Battery Recycling",
+  "upload_type": "software",
+  "description": "Bi-objective MILP model, input data (derived from EverBatt 2023, Argonne National Laboratory, with sources for every parameter) and a Jupyter notebook that reproduces all results, tables and figures of the article and its Supplementary Material.",
+  "creators": [
+    {"name": "Bernal, Pablo", "affiliation": "LUT University; Universidad Católica del Norte", "orcid": "0009-0008-2107-4347"},
+    {"name": "Herrera-León, Sebastián", "affiliation": "Universidad de O'Higgins", "orcid": "0000-0003-3315-9272"},
+    {"name": "Miranda-González, Pablo", "affiliation": "Universidad Católica del Norte", "orcid": "0000-0003-4885-4200"},
+    {"name": "Rahimpour, Saeed", "affiliation": "LUT University; Flemish Institute for Technological Research (VITO)", "orcid": "0000-0003-3430-0741"}
+  ],
+  "license": "MIT",
+  "keywords": ["lithium-ion battery recycling", "mixed-integer linear programming", "multi-objective optimization", "recycling targets", "EverBatt"],
+  "version": "1.0.0"
+}
