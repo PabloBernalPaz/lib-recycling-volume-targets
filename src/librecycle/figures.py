@@ -276,7 +276,7 @@ def make_paper_figures(results_dir, mode='eq'):
         ks = sorted({k_cfg[rg, lab] for rg in REGIONS})
         ktxt = f'k={ks[0]}' if len(ks) == 1 else 'k=' + ', '.join(str(x) for x in ks)
         draw_network(ax, v, f'{lab} ($\\rho={RHO_NET:.1f}$, ${ktxt}$)')
-        ax.text(0.5, -0.01, f'NCM {row.t_NCM_Pyro + row.t_NCM_Hydro:,.0f} t, LFP {row.t_LFP_Pyro + row.t_LFP_Hydro:,.0f} t',
+        ax.text(0.5, -0.01, f'NCM811 {row.t_NCM_Pyro + row.t_NCM_Hydro:,.0f} t, LFP {row.t_LFP_Pyro + row.t_LFP_Hydro:,.0f} t',
                 ha='center', va='top', fontsize=7, transform=ax.transAxes)
         # (b) cost decomposition per EverBatt parameter set; net f1 as a diamond
         ax = fig.add_subplot(gs[1, c_], sharey=cost_axes[0] if cost_axes else None); cost_axes.append(ax)
