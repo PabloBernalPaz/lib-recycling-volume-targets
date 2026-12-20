@@ -1,5 +1,7 @@
 # Volume-based recycling targets and technology choice for lithium-ion batteries
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25458836.svg)](https://doi.org/10.5281/zenodo.25458836)
+
 Code and data accompanying the article
 
 > Bernal, P., Herrera-León, S., Miranda-González, P., Rahimpour, S. *Volume-Based Recycling Targets and Technology
@@ -96,7 +98,8 @@ Parameters are split into two groups (`data/sensitivity_ranges.csv`):
 
 ## Citation
 
-Please cite the article and this repository (`CITATION.cff`). Archived version: Zenodo DOI to be added on release.
+Please cite the article and this repository (`CITATION.cff`). Archived version 1.0.0: https://doi.org/10.5281/zenodo.25458836
+(all versions: https://doi.org/10.5281/zenodo.25458835).
 
 ## Contact
 

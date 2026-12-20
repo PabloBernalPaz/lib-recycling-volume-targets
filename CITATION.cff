@@ -3,6 +3,8 @@ message: "If you use this code or data, please cite the article and this softwar
 title: "Code and data for: Volume-Based Recycling Targets and Technology Choice: A Chemistry–Technology-Disaggregated Optimization Model for Lithium-Ion Battery Recycling"
 version: 1.0.0
 date-released: 2026-12-20
+doi: 10.5281/zenodo.25458836
+repository-code: "https://github.com/PabloBernalPaz/lib-recycling-volume-targets"
 license: MIT
 type: software
 authors:
