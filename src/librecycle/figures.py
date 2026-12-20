@@ -381,7 +381,7 @@ def make_paper_figures(results_dir, mode='eq'):
 
         m = pd.read_csv(mor_f)
         m = m[m.rho > 0]
-        OBJ = [('f1', 'Cost, $f_1$ (MM USD)\n$k=0$')] + [(f'tau_{e}', IMP_LAB[e] + f'\n$k={W.NUM_POINTS}$') for e in W.IMPACTS]
+        OBJ = [('f1', 'Cost, $f_1$ (MM USD)\ncost optimum')] + [(f'tau_{e}', IMP_LAB[e] + '\nenvironmental optimum') for e in W.IMPACTS]
         sub = gs[1, :].subgridspec(2, 3, wspace=0.75, hspace=0.75)
         mor_axes = []
         for ai, (obj, lab) in enumerate(OBJ):
