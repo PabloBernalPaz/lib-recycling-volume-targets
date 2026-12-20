@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-20T14:33:03.907290</dc:date>
+    <dc:date>2026-12-20T20:00:14.711453</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 92.862194 102.173786 92.862194 115.876568
 L 92.862194 115.876568 
 Q 92.862194 129.57935 106.228945 129.57935 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #d80073"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #d80073"/>
    </g>
    <g id="patch_3">
     <path d="M 167.121925 131.101881 
@@ -48,7 +48,7 @@ L 226.529711 131.101881
 L 226.529711 100.651254 
 L 167.121925 100.651254 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #1ba1e2"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #1ba1e2"/>
    </g>
    <g id="patch_4">
     <path d="M 237.66867 131.101881 
@@ -56,7 +56,7 @@ L 297.076456 131.101881
 L 297.076456 100.651254 
 L 237.66867 100.651254 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #1ba1e2"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #1ba1e2"/>
    </g>
    <g id="patch_5">
     <path d="M 308.215415 131.101881 
@@ -64,7 +64,7 @@ L 367.623201 131.101881
 L 367.623201 100.651254 
 L 308.215415 100.651254 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #1ba1e2"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #1ba1e2"/>
    </g>
    <g id="patch_6">
     <path d="M 378.76216 131.101881 
@@ -72,7 +72,7 @@ L 438.169946 131.101881
 L 438.169946 100.651254 
 L 378.76216 100.651254 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #1ba1e2"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #1ba1e2"/>
    </g>
    <g id="patch_7">
     <path d="M 449.308905 131.101881 
@@ -80,7 +80,7 @@ L 508.716691 131.101881
 L 508.716691 100.651254 
 L 449.308905 100.651254 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #1ba1e2"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #1ba1e2"/>
    </g>
    <g id="patch_8">
     <path d="M 308.215415 70.200628 
@@ -88,7 +88,7 @@ L 367.623201 70.200628
 L 367.623201 39.750001 
 L 308.215415 39.750001 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #1ba1e2"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #1ba1e2"/>
    </g>
    <g id="patch_9">
     <path d="M 425.545791 68.678096 
@@ -101,7 +101,7 @@ Q 412.17904 41.272532 412.17904 54.975314
 L 412.17904 54.975314 
 Q 412.17904 68.678096 425.545791 68.678096 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #f0960e"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #f0960e"/>
    </g>
    <g id="patch_10">
     <path d="M 310.443207 177.158454 
@@ -114,7 +114,7 @@ Q 297.076456 149.75289 297.076456 163.455672
 L 297.076456 163.455672 
 Q 297.076456 177.158454 310.443207 177.158454 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #f0960e"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #f0960e"/>
    </g>
    <g id="patch_11">
     <path d="M 519.85565 222.453762 
@@ -122,7 +122,7 @@ L 579.263436 222.453762
 L 579.263436 192.003135 
 L 519.85565 192.003135 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #1ba1e2"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #1ba1e2"/>
    </g>
    <g id="patch_12">
     <path d="M 449.308905 222.453762 
@@ -130,7 +130,7 @@ L 508.716691 222.453762
 L 508.716691 192.003135 
 L 449.308905 192.003135 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #1ba1e2"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #1ba1e2"/>
    </g>
    <g id="patch_13">
     <path d="M 378.76216 222.453762 
@@ -138,7 +138,7 @@ L 438.169946 222.453762
 L 438.169946 192.003135 
 L 378.76216 192.003135 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #1ba1e2"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #1ba1e2"/>
    </g>
    <g id="patch_14">
     <path d="M 308.215415 222.453762 
@@ -146,7 +146,7 @@ L 367.623201 222.453762
 L 367.623201 192.003135 
 L 308.215415 192.003135 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #1ba1e2"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #1ba1e2"/>
    </g>
    <g id="patch_15">
     <path d="M 237.66867 222.453762 
@@ -154,7 +154,7 @@ L 297.076456 222.453762
 L 297.076456 192.003135 
 L 237.66867 192.003135 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #1ba1e2"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #1ba1e2"/>
    </g>
    <g id="patch_16">
     <path d="M 392.128912 274.219828 
@@ -167,7 +167,7 @@ Q 378.76216 246.814263 378.76216 260.517045
 L 378.76216 260.517045 
 Q 378.76216 274.219828 392.128912 274.219828 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #339933"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #339933"/>
    </g>
    <g id="patch_17">
     <path d="M 321.582167 274.219828 
@@ -180,7 +180,7 @@ Q 308.215415 246.814263 308.215415 260.517045
 L 308.215415 260.517045 
 Q 308.215415 274.219828 321.582167 274.219828 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #339933"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #339933"/>
    </g>
    <g id="patch_18">
     <path d="M 251.035422 274.219828 
@@ -193,7 +193,7 @@ Q 237.66867 246.814263 237.66867 260.517045
 L 237.66867 260.517045 
 Q 237.66867 274.219828 251.035422 274.219828 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #339933"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #339933"/>
    </g>
    <g id="patch_19">
     <path d="M 167.121925 222.453762 
@@ -201,7 +201,7 @@ L 226.529711 222.453762
 L 226.529711 192.003135 
 L 167.121925 192.003135 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #1ba1e2"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #1ba1e2"/>
    </g>
    <g id="patch_20">
     <path d="M 106.228945 220.931231 
@@ -214,26 +214,26 @@ Q 92.862194 193.525666 92.862194 207.228448
 L 92.862194 207.228448 
 Q 92.862194 220.931231 106.228945 220.931231 
 z
-" clip-path="url(#p1f28ad8e4e)" style="fill: #f0960e"/>
+" clip-path="url(#p186be9f5e3)" style="fill: #f0960e"/>
    </g>
    <g id="line2d_1">
     <path d="M 508.716691 115.876568 
 L 549.559543 115.876568 
-" clip-path="url(#p1f28ad8e4e)" style="fill: none; stroke: #1ba1e2; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p186be9f5e3)" style="fill: none; stroke: #1ba1e2; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
     <path d="M 549.559543 115.876568 
 L 549.559543 169.165165 
-" clip-path="url(#p1f28ad8e4e)" style="fill: none; stroke: #1ba1e2; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p186be9f5e3)" style="fill: none; stroke: #1ba1e2; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_3">
     <path d="M 549.559543 169.165165 
 L 549.559543 169.165165 
-" clip-path="url(#p1f28ad8e4e)" style="fill: none; stroke: #1ba1e2; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p186be9f5e3)" style="fill: none; stroke: #1ba1e2; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="text_1">
     <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(101.946164 111.484)">EoL NCM811</text>
-    <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(115.17343 117.686177)">pack</text>
+    <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(108.754758 117.686177)">LIB-pack</text>
     <text style="font-size: 7px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(107.976008 124.585621)">4,000 t/yr</text>
    </g>
    <g id="text_2">
@@ -522,8 +522,8 @@ z
 " style="fill: #f0960e; stroke: #f0960e; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="text_21">
-    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(85.43622 13.623828)">Pyrometallurgical recycling of NCM811 packs (EverBatt 2023 generic pyro process)</text>
-    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(85.43622 22.331016)">Flows in t per year for a plant of 4,000 t of pack per year</text>
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(85.43622 13.623828)">Pyrometallurgical recycling of NCM811 LIB-packs (EverBatt 2023 generic Pyro process)</text>
+    <text style="font-size: 8px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(85.43622 22.331016)">Flows in t per year for a plant of 4,000 t of LIB-pack per year</text>
    </g>
   </g>
   <g id="text_22">
@@ -532,7 +532,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p1f28ad8e4e">
+  <clipPath id="p186be9f5e3">
    <rect x="85.43622" y="28.331016" width="527.244094" height="255.024"/>
   </clipPath>
  </defs>

@@ -260,7 +260,7 @@ def make_paper_figures(results_dir, mode='eq'):
             ('processing_var', ['processing_var'], 'Variable processing', '#b2182b'),
             ('packaging', ['packaging'], 'Packaging', '#f4a582'),
             ('battery_fee', ['battery_fee'], 'Battery fee', '#d6604d'),
-            ('other', ['trans_CC_RP', 'trans_RP_CP', 'fixed_CC'], 'Transport + collection centres', '#d9d9d9'),
+            ('other', ['trans_CC_RP', 'trans_RP_CP', 'fixed_CC'], 'Transport + collection centers', '#d9d9d9'),
             ('revenue', ['revenue'], 'Material revenue', '#2166ac')]
     fig = plt.figure(figsize=(TEXT_W, 8.4))
     gs = fig.add_gridspec(3, 3, height_ratios=[1.05, 0.95, 0.95], hspace=0.75, wspace=0.10)
@@ -326,8 +326,8 @@ def make_paper_figures(results_dir, mode='eq'):
     lo, hi = cost_axes[0].get_ylim(); cost_axes[0].set_ylim(lo * 1.08, hi * 1.10)
     lo, hi = mat_axes[0].get_ylim(); mat_axes[0].set_ylim(lo * 1.15, hi * 1.15)
     pos_a, pos_b, pos_c = net_axes[0].get_position(), cost_axes[0].get_position(), mat_axes[0].get_position()
-    fig.legend(handles=[Line2D([], [], color=CHEM_COLOR['NCM'], lw=1.2, label='NCM packs'),
-                        Line2D([], [], color=CHEM_COLOR['LFP'], lw=1.2, ls='--', label='LFP packs'),
+    fig.legend(handles=[Line2D([], [], color=CHEM_COLOR['NCM'], lw=1.2, label='NCM811 LIB-packs'),
+                        Line2D([], [], color=CHEM_COLOR['LFP'], lw=1.2, ls='--', label='LFP LIB-packs'),
                         Line2D([], [], color='#8a8a8a', lw=1.2, label='recovered materials'),
                         Patch(facecolor='white', edgecolor=MUTED, ls='--', label='not opened / not used')],
                loc='lower center', bbox_to_anchor=(0.5, pos_a.y1 + 0.022), ncol=4, fontsize=7, frameon=False,
@@ -412,7 +412,7 @@ def make_paper_figures(results_dir, mode='eq'):
     TERMS5 = [('processing_var', 'Variable processing', '#b2182b'), ('battery_fee', 'Battery fee', '#d6604d'),
               ('packaging', 'Packaging', '#f4a582'), ('trans_CC_RP', 'Transport CC–RP', '#d9d9d9'),
               ('trans_RP_CP', 'Transport RP–CP', '#bdbdbd'), ('fixed_ACC', 'Capital (ACC)', '#92c5de'),
-              ('fixed_FCOP', 'Fixed operating (FCOP)', '#4393c3'), ('fixed_CC', 'Collection centres', '#969696'),
+              ('fixed_FCOP', 'Fixed operating (FCOP)', '#4393c3'), ('fixed_CC', 'Collection centers', '#969696'),
               ('revenue', 'Material revenue', '#2166ac')]
     XLAB5 = [l for _, l, _ in TERMS5] + [r'Net, $f_1$']
     RHO5 = [0.3, 0.7, 1.0]
@@ -486,7 +486,7 @@ def make_design_sweep_figure(results_dir, mode='eq'):
     s = pd.read_csv(f, keep_default_na=False, na_values=[''])
     s = s[s.infeasible == 0]
     keys = [sp['key'] for sp in W.DESIGN_SPECS]
-    xlab = {'psi_total': 'Supply volume (multiplier of base)', 'psi_NCM_share': 'NCM share of supplied pack mass',
+    xlab = {'psi_total': 'Supply volume (multiplier of base)', 'psi_NCM_share': 'NCM811 share of supplied LIB-pack mass',
             'geo_scale': 'Distance scale (multiplier)'}
     fig, ax = plt.subplots(2, len(keys), figsize=(TEXT_W, 4.2))
     for c, key in enumerate(keys):

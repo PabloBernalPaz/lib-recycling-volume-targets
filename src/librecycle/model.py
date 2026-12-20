@@ -527,13 +527,13 @@ def set_mass_share(d, share_ncm):
 # Sensitivity factors. Ranges, type (empirical / design) and literature sources are read from
 # data/sensitivity_ranges.csv; this table only defines the symbol and how each factor is applied.
 _FACTOR_APPLY = {
-    'CR_Pyro': (r'$C_{R,Pyro}$', lambda d, f: scale_tech(d, 'CR', 'Pyro', f)),
-    'CR_Hydro': (r'$C_{R,Hydro}$', lambda d, f: scale_tech(d, 'CR', 'Hydro', f)),
+    'CR_Pyro': (r'$C_{aj,Pyro}$', lambda d, f: scale_tech(d, 'CR', 'Pyro', f)),
+    'CR_Hydro': (r'$C_{aj,Hydro}$', lambda d, f: scale_tech(d, 'CR', 'Hydro', f)),
     'ACC_Pyro': (r'$ACC_{Pyro}$', lambda d, f: scale_tech(d, 'ACC', 'Pyro', f)),
     'ACC_Hydro': (r'$ACC_{Hydro}$', lambda d, f: scale_tech(d, 'ACC', 'Hydro', f)),
     'FCOP_Pyro': (r'$FCOP_{Pyro}$', lambda d, f: scale_tech(d, 'FCOP', 'Pyro', f)),
     'FCOP_Hydro': (r'$FCOP_{Hydro}$', lambda d, f: scale_tech(d, 'FCOP', 'Hydro', f)),
-    'CC': (r'$C_C$', lambda d, f: scale_cc(d, f)),
+    'CC': (r'$C_i$', lambda d, f: scale_cc(d, f)),
     'Fee_NCM': (r'$Fee_{NCM}$', lambda d, f: scale_fee(d, 'NCM', f)),
     'Fee_LFP': (r'$Fee_{LFP}$', lambda d, f: scale_fee(d, 'LFP', f)),
     'eta_Pyro': (r'$\eta_{Pyro}$', lambda d, f: scale_tech(d, 'eta', 'Pyro', f)),
@@ -763,6 +763,41 @@ def job_weights(args):
             else:
                 m.dispose()
         rows.append(dict(preset=preset, mode=mode, scheme=name, rho_star=rho_star))
+    return rows
+
+
+def weight_schemes():
+    """Equal weights plus the alternative schemes of job_weights."""
+    s = [('Equal weights (20% each)', BASE_WEIGHTS)]
+    s += [(f'{e} @ {lv:.0%}', weight_scheme([e], lv)) for e in IMPACTS for lv in (0.2, 0.4, 0.6, 0.8)]
+    s += [(f'CO2+Energy @ {lv:.0%} each', weight_scheme(['CO2', 'Energy'], lv)) for lv in (0.3, 0.4)]
+    return s
+
+
+def job_weights_detail(args):
+    """(preset, mode) -> environmental-priority solution (min f2, no cost cap) for each weighting scheme and rho:
+    technology, processed NCM share, f1 and f2 (f2 with the scheme's weights and the local bounds of that rho)."""
+    preset, mode = args
+    d = load_region(preset)
+    rows = []
+    for r in RHO_LIST:
+        f1_lo, _ = min_f1(d, r, mode)
+        if f1_lo is None or r == 0:
+            continue
+        b = tau_bounds_for_rho(d, r, mode, f1_lo)
+        for name, w in weight_schemes():
+            m, f1, tau = build_model(d, rho=r, mode=mode)
+            terms = _f2_terms(d, tau, b, w)
+            f2 = quicksum(terms) if terms else f1
+            m.setObjective(f2, GRB.MINIMIZE)
+            m.optimize()
+            if not _is_ok(m.status):
+                m.dispose()
+                continue
+            k = extract_kpis(m, d, f1)
+            rows.append(dict(preset=preset, mode=mode, scheme=name, rho=r, tech_config=k['tech_config'],
+                             share_proc_NCM=k['share_proc_NCM'], f1=f1.getValue(), f2=f2.getValue(), f1_min=f1_lo))
+            m.dispose()
     return rows
 
 

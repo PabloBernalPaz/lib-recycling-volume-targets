@@ -69,7 +69,7 @@ def pyro(chem):
     fig, ax = plt.subplots(figsize=(TEXT_W, 4.6))
     y1, y2 = 4.0, 1.6
     xs = [1.2, 3.1, 5.0, 6.9, 8.8, 10.7]
-    pill(ax, -0.8, y1, f'EoL {lab}\npack\n{BASE_T:,} t/yr', MAG, w=1.6)
+    pill(ax, -0.8, y1, f'EoL {lab}\nLIB-pack\n{BASE_T:,} t/yr', MAG, w=1.6)
     for x, t in zip(xs[:5], ['Feed\nhopper', 'Feed\nconveyor', 'Smelter', 'Conveyor', 'Granulator']):
         box(ax, x, y1, t)
     arrow(ax, (0.0, y1), (xs[0] - W_ / 2, y1))
@@ -102,8 +102,8 @@ def pyro(chem):
     pill(ax, -0.8, y2, f'Wastewater\n{BASE_T * pr["Waste(water)"]:,.0f} t', ORANGE, w=1.6)
     arrow(ax, (1.2 - W_ / 2, y2), (0.0, y2), ORANGE)
     ax.set_xlim(-1.8, 12.4); ax.set_ylim(-0.4, 6.3); ax.axis('off')
-    ax.set_title(f'Pyrometallurgical recycling of {lab} packs (EverBatt 2023 generic pyro process)\n'
-                 'Flows in t per year for a plant of 4,000 t of pack per year', fontsize=8, loc='left')
+    ax.set_title(f'Pyrometallurgical recycling of {lab} LIB-packs (EverBatt 2023 generic Pyro process)\n'
+                 'Flows in t per year for a plant of 4,000 t of LIB-pack per year', fontsize=8, loc='left')
     return fig
 
 
@@ -117,7 +117,7 @@ def hydro(chem):
     fig, ax = plt.subplots(figsize=(TEXT_W, 5.6))
     yA, yB = 6.0, 3.4
     xa = [1.2, 3.1, 5.0, 6.9, 8.8, 10.7]
-    pill(ax, -0.8, yA, f'EoL {lab}\npack\n{BASE_T:,} t/yr', MAG, w=1.6)
+    pill(ax, -0.8, yA, f'EoL {lab}\nLIB-pack\n{BASE_T:,} t/yr', MAG, w=1.6)
     for x, t in zip(xa, ['Hopper +\nconveyor', 'Crusher', 'Vibrating\nscreen', 'Heat\ntreatment\nfurnace', 'Cyclone +\neddy-current\nseparator', 'Air\nclassifier']):
         box(ax, x, yA, t)
     arrow(ax, (0.0, yA), (xa[0] - W_ / 2, yA))
@@ -156,8 +156,8 @@ def hydro(chem):
     ax.text(-1.7, 6.75, 'Pre-treatment', fontsize=FS, color='#555', fontweight='bold')
     ax.text(-1.7, 4.15, 'Hydrometallurgical recovery', fontsize=FS, color='#555', fontweight='bold')
     ax.set_xlim(-1.8, 13.6); ax.set_ylim(0.0, 8.2); ax.axis('off')
-    ax.set_title(f'Hydrometallurgical recycling of {lab} packs (EverBatt 2023 pre-treatment + generic hydro process)\n'
-                 'Flows in t per year for a plant of 4,000 t of pack per year', fontsize=8, loc='left')
+    ax.set_title(f'Hydrometallurgical recycling of {lab} LIB-packs (EverBatt 2023 pre-treatment + generic Hydro process)\n'
+                 'Flows in t per year for a plant of 4,000 t of LIB-pack per year', fontsize=8, loc='left')
     return fig
 
 
