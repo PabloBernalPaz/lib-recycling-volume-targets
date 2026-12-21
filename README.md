@@ -1,6 +1,6 @@
 # Volume-based recycling targets and technology choice for lithium-ion batteries
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25458836.svg)](https://doi.org/10.5281/zenodo.25458836)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25458835.svg)](https://doi.org/10.5281/zenodo.25458835)
 
 Code and data accompanying the article
 
@@ -98,8 +98,8 @@ Parameters are split into two groups (`data/sensitivity_ranges.csv`):
 
 ## Citation
 
-Please cite the article and this repository (`CITATION.cff`). Archived version 1.0.0: https://doi.org/10.5281/zenodo.25458836
-(all versions: https://doi.org/10.5281/zenodo.25458835).
+Please cite the article and this repository (`CITATION.cff`). Archived version 1.1.0 (revised manuscript): https://doi.org/10.5281/zenodo.25467511;
+version 1.0.0: https://doi.org/10.5281/zenodo.25458836 (all versions: https://doi.org/10.5281/zenodo.25458835).
 
 ## Contact
 

@@ -4,6 +4,13 @@ title: "Code and data for: Volume-Based Recycling Targets and Technology Choice:
 version: 1.1.0
 date-released: 2026-12-20
 doi: 10.5281/zenodo.25458835
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25467511
+    description: "Version 1.1.0"
+  - type: doi
+    value: 10.5281/zenodo.25458835
+    description: "Concept DOI (all versions)"
 repository-code: "https://github.com/PabloBernalPaz/lib-recycling-volume-targets"
 license: MIT
 type: software
