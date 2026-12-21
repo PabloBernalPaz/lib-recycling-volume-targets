@@ -3,7 +3,7 @@
 Fig 2  Pareto fronts with Eq. (5) as (a) '=' and (b) '>=' (same axes), and technology configuration per rho
        for (c) '=' and (d) '>='
 Fig 3  the three technology configurations at rho = 0.7 (Hydro k = 0, Pyro k = 9, both k = 10):
-       (a) network, (b) cost decomposition and net f1 per EverBatt parameter set,
+       (a) network, (b) cost decomposition and net f1 per regional parameter set,
        (c) value of material recovered and not recovered
 Fig 4  (a) Tornado over empirical parameters (rho = 0.7, k = 1) + (b) Morris (mean over rho > 0)
 Fig 5  (a) terms of f1 at rho = 0.3, 0.7, 1.0 and k = 0, 5, 10; (b) impacts per category vs rho at k = 0 and k = 10
@@ -278,7 +278,7 @@ def make_paper_figures(results_dir, mode='eq'):
         draw_network(ax, v, f'{lab} ($\\rho={RHO_NET:.1f}$, ${ktxt}$)')
         ax.text(0.5, -0.01, f'NCM811 {row.t_NCM_Pyro + row.t_NCM_Hydro:,.0f} t, LFP {row.t_LFP_Pyro + row.t_LFP_Hydro:,.0f} t',
                 ha='center', va='top', fontsize=7, transform=ax.transAxes)
-        # (b) cost decomposition per EverBatt parameter set; net f1 as a diamond
+        # (b) cost decomposition per regional parameter set; net f1 as a diamond
         ax = fig.add_subplot(gs[1, c_], sharey=cost_axes[0] if cost_axes else None); cost_axes.append(ax)
         for xi, reg in enumerate(REGIONS):
             if (reg, lab) not in rows3:
@@ -399,7 +399,7 @@ def make_paper_figures(results_dir, mode='eq'):
             ax.set_yticks(y); ax.set_yticklabels([W.FACTOR_SYM[f] for f in kept], fontsize=8.5); no_minor(ax, 'y')
             ax.invert_yaxis(); ax.set_xlim(left=0); ax.set_title(lab, fontsize=8); ax.set_xlabel(r'$\bar\mu^*$')
         fig.legend(*mor_axes[0].get_legend_handles_labels(), loc='upper center', ncol=3,
-                   bbox_to_anchor=(0.5, mor_axes[-1].get_position().y0 - 0.045), title='EverBatt parameter set')
+                   bbox_to_anchor=(0.5, mor_axes[-1].get_position().y0 - 0.045), title='Regional parameter set')
         pb = mor_axes[0].get_position()
         fig.text(0.5, pb.y1 + 0.045, r'Morris $\bar\mu^*$, mean over $\rho = 0.1, \dots, 1.0$', ha='center', fontsize=8)
         panel_letter(fig, 0.0, a0.get_position().y1 + 0.02, '(a)'); panel_letter(fig, 0.0, pb.y1 + 0.045, '(b)')
@@ -469,7 +469,7 @@ def make_paper_figures(results_dir, mode='eq'):
             ax.set_ylabel('Impact per year')
     pb = bax[0].get_position()
     fig.legend(*bax[-1].get_legend_handles_labels(), loc='upper center', ncol=3,
-               bbox_to_anchor=(0.5, pb.y0 - 0.045), title='EverBatt parameter set and position on the Pareto front')
+               bbox_to_anchor=(0.5, pb.y0 - 0.045), title='Regional parameter set and position on the Pareto front')
     panel_letter(fig, 0.0, p_top.y1 + 0.03, '(a)'); panel_letter(fig, 0.0, pb.y1 + 0.02, '(b)')
     save(fig, 'fig5_cost_impacts')
 
