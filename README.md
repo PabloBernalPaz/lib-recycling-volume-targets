@@ -58,9 +58,9 @@ results/                     outputs of the notebook (CSV, Excel, and figures as
    The model is solved with Gurobi. The free size-limited licence that comes with `pip install gurobipy` is
    sufficient for this model; an academic licence works as well.
 2. Open `notebooks/reproduce_paper.ipynb` and run all cells. The notebook uses all CPU cores (one Gurobi thread per
-   process); set the environment variable `LIBRECYCLE_WORKERS` to limit them. A full run took 14 min on 2 CPU cores
+   process); set the environment variable `LIBRECYCLE_WORKERS` to limit them. A full run takes about 2 min on 2 CPU cores (under 1 min on 32)
    and scales down roughly with the number of cores. Setting `QUICK = True` in the set-up cell (right after section 0) runs a reduced
-   version of every step in about 1.5 min on 2 cores (for checking the installation only; not the paper results).
+   version of every step in under 1 min on 2 cores (for checking the installation only; not the paper results).
 3. Results are written to `results/`. The file `results/ENVIRONMENT.txt` records the software versions and run time.
 
 ## Correspondence between the notebook and the article
