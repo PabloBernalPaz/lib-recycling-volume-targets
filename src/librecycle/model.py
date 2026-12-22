@@ -5,17 +5,21 @@ The model chooses which collection centres to open, which recycling technology
 (pyrometallurgical, "Pyro"; hydrometallurgical, "Hydro") treats each chemistry (NCM, LFP),
 and where recovered materials are sold, minimising
   f1 = annual net cost (MM USD/yr) and
-  f2 = normalised weighted environmental impact (water, CO2, energy, NOx, SOx),
+  f2 = normalised weighted environmental impact (water, CO2, energy, NOx, SOx), each impact scaled
+       between its lowest and highest value in the payoff table (solutions of min f1 and min tau_e),
 subject to a recycling target rho (Eq. 5: share of available packs that must be processed).
 
 All process data (costs, recoveries, environmental factors, pack composition) come from
 EverBatt 2023 (Argonne National Laboratory) and are stored as CSV files in data/.
 
 Contents: the MILP with Eq. (5) as an equality (mode='eq', used in the paper) or as a minimum
-(mode='geq'); the epsilon-constraint sweep; indicators per solution (processed share, metals
+(mode='geq'); the epsilon-constraint sweep, with the cost bounds between min f1 and the lowest f1
+among the solutions of min f2; indicators per solution (processed share, metals
 recovered, recovery against Regulation (EU) 2023/1542, cost decomposition); the Tornado and Morris
 analyses over empirical parameters with literature-based ranges (data/sensitivity_ranges.csv);
-one-at-a-time sweeps over design parameters (supply volume, chemistry mix, distances); and the
+one-at-a-time sweeps over design parameters (supply volume, chemistry mix, distances); the cost
+optimum as a function of the payment received for LFP packs; the front under four normalisation
+references of f2; and the
 net cost per LIB-pack with the threshold target of the technology-switching rule.
 
 All functions named job_* are module-level so they can run in parallel with
@@ -57,6 +61,8 @@ SCALE = 1e6            # f1 reported in MM USD/yr
 EPS = 1e-8
 F1_SLACK = 1e-6        # 1 USD slack on the epsilon bound (avoids numerical infeasibility at k = 0)
 MIP_GAP = 1e-4
+ANCHOR_MIP_GAP = 1e-9  # min f2 of the environmental anchor only (min_f2_least_cost)
+F2_SLACK = 1e-6        # slack on f2 = f2* when f1 is minimised among the solutions of min f2
 TIME_LIMIT = 120       # s per MILP
 THREADS = 1            # per model; parallelism is across processes
 
@@ -350,15 +356,26 @@ def extract_vars(m, d, base):
 
 
 # Epsilon-constraint sweep for one recycling target
-def _f2_terms(d, tau, bounds, weights):
+def _f2_terms(d, tau, bounds, weights, rho):
+    """Weighted terms of f2, (tau_e - tau_min) / (tau_max - tau_min), for rho > 0. All categories enter:
+    a missing or zero normalisation range raises an error instead of dropping the category.
+    rho = 0 has no terms (f2 = 0 by definition, see _f2_objective)."""
     terms = []
     for e in d['E']:
-        b = bounds.get(e, {})
-        tmin, tmax = b.get('min'), b.get('max')
-        if tmin is None or tmax is None or abs(tmax - tmin) < EPS:
-            continue
+        tmin, tmax = bounds[e]['min'], bounds[e]['max']
+        if tmin is None or tmax is None or tmax - tmin < EPS:
+            raise ValueError(f"f2 normalisation: zero or missing range (region {d['preset']}, {d['ncm_variant']}, "
+                             f"rho = {rho}, impact {e}): tau_min = {tmin}, tau_max = {tmax}")
         terms.append(weights.get(e, 0) * (tau[e] - tmin) / (tmax - tmin))
     return terms
+
+
+def _f2_objective(d, f1, tau, bounds, weights, rho):
+    """(objective, is_f2) of the environmental problem. At rho = 0 nothing has to be processed, the payoff table is
+    degenerate and f2 = 0 by definition: the cost optimum is returned (objective f1)."""
+    if rho == 0:
+        return f1, False
+    return quicksum(_f2_terms(d, tau, bounds, weights, rho)), True
 
 
 def min_f1(d, rho, mode):
@@ -374,44 +391,83 @@ def min_f1(d, rho, mode):
     return val, k
 
 
-def tau_bounds_for_rho(d, rho, mode, f1_min):
-    b = {}
-    for e in d['E']:
-        m1, _, t1 = build_model(d, rho=rho, mode=mode)
-        m1.setObjective(t1[e], GRB.MINIMIZE)
-        m1.optimize()
-        tmin = t1[e].X if _is_ok(m1.status) else None
-        m1.dispose()
-        m2, _, t2 = build_model(d, rho=rho, mode=mode, f1_bound=f1_min + F1_SLACK, f1_sense='le')
-        m2.setObjective(t2[e], GRB.MINIMIZE)
-        m2.optimize()
-        tmax = t2[e].X if _is_ok(m2.status) else None
-        m2.dispose()
-        b[e] = {'min': tmin, 'max': tmax}
-    return b
+def payoff_table(d, rho, mode):
+    """Payoff table of one data set, target and mode: 6 rows (solution of min f1 and of min tau_e for each impact),
+    with the five impacts, f1 and the technology of each solution. Only the impacts are used by the model; f1 of the
+    min tau_e rows is that of the solution found and may include plants or centres open without use."""
+    rows = []
+    for sol in ['f1'] + list(d['E']):
+        m, f1, tau = build_model(d, rho=rho, mode=mode)
+        m.setObjective(f1 if sol == 'f1' else tau[sol], GRB.MINIMIZE)
+        m.optimize()
+        if not _is_ok(m.status):
+            m.dispose()
+            raise RuntimeError(f"payoff table: min {sol} not solved (region {d['preset']}, rho = {rho}, mode {mode})")
+        rows.append(dict(preset=d['preset'], ncm_variant=d['ncm_variant'], mode=mode, rho=rho, solution=f'min_{sol}',
+                         **{f'tau_{e}': tau[e].X for e in d['E']}, f1=f1.getValue(),
+                         tech_config=extract_kpis(m, d, f1)['tech_config']))
+        m.dispose()
+    return rows
 
 
-def anchor_f1_max(d, rho, mode, bounds, weights):
+def bounds_from_payoff(rows, impacts=IMPACTS):
+    """tau_min and tau_max = lowest and highest value of each impact (column) of the payoff table."""
+    return {e: {'min': min(r[f'tau_{e}'] for r in rows), 'max': max(r[f'tau_{e}'] for r in rows)} for e in impacts}
+
+
+def tau_bounds_for_rho(d, rho, mode):
+    """Normalisation references of f2 (tau_min, tau_max) from the payoff table of this data set, target and mode."""
+    return bounds_from_payoff(payoff_table(d, rho, mode), d['E'])
+
+
+def min_f2_least_cost(d, rho, mode, bounds, weights):
+    """Cheapest solution among those of min f2 (rho > 0): (1) min f2 with ANCHOR_MIP_GAP; (2) min f1 subject to
+    f2 <= f2* + F2_SLACK. f2 does not depend on the opening decisions, so min f2 alone may leave a plant or a
+    collection centre open without use, and its f1 would include that fixed cost.
+    Returns (model, f1, f2) at the solution of step 2 (the caller disposes the model), or None if not solved."""
     m, f1, tau = build_model(d, rho=rho, mode=mode)
-    terms = _f2_terms(d, tau, bounds, weights)
-    m.setObjective(quicksum(terms) if terms else f1, GRB.MINIMIZE)
+    f2 = quicksum(_f2_terms(d, tau, bounds, weights, rho))
+    m.setParam('MIPGap', ANCHOR_MIP_GAP)
+    m.setObjective(f2, GRB.MINIMIZE)
     m.optimize()
     if not _is_ok(m.status):
         m.dispose()
         return None
-    val = f1.getValue()
-    m.dispose()
+    m.addConstr(f2 <= m.ObjVal + F2_SLACK, name='fix_f2')
+    m.setParam('MIPGap', MIP_GAP)
+    m.setObjective(f1, GRB.MINIMIZE)
+    m.optimize()
+    if not _is_ok(m.status):
+        m.dispose()
+        return None
+    return m, f1, f2
+
+
+def anchor_f1_max(d, rho, mode, bounds, weights):
+    """Upper cost bound of the sweep (eps at k = num_points): lowest f1 among the solutions that minimise f2.
+    At rho = 0, f2 = 0 for every solution and the bound is min f1."""
+    if rho == 0:
+        return min_f1(d, rho, mode)[0]
+    sol = min_f2_least_cost(d, rho, mode, bounds, weights)
+    if sol is None:
+        return None
+    val = sol[1].getValue()
+    sol[0].dispose()
     return val
 
 
 def solve_rho(d, rho, mode, weights=None, num_points=NUM_POINTS,
-              keep_vars=False, tag='base'):
-    """Phases 1-3 (anchors and impact bounds) + epsilon sweep for one rho. Returns (records, vars_rows, bounds)."""
+              keep_vars=False, tag='base', bounds=None):
+    """One target rho: (1) min f1; (2) normalisation references from the payoff table; (3) epsilon sweep k = 0..num_points,
+    min f2 s.t. f1 <= eps_k, with eps_k evenly spaced between min f1 (k = 0) and the lowest f1 among the solutions of
+    min f2 (k = num_points, anchor_f1_max). The sweep has no lexicographic stage. f2 = 0 at rho = 0.
+    bounds: other normalisation references {impact: {'min', 'max'}} in place of those of the payoff table.
+    Returns (records, vars_rows, bounds)."""
     weights = weights or BASE_WEIGHTS
     f1_lo, _ = min_f1(d, rho, mode)
     if f1_lo is None:
         return [], [], {}
-    bounds = tau_bounds_for_rho(d, rho, mode, f1_lo)
+    bounds = bounds or tau_bounds_for_rho(d, rho, mode)
     f1_hi = anchor_f1_max(d, rho, mode, bounds, weights)
     if f1_hi is None:
         return [], [], bounds
@@ -419,13 +475,13 @@ def solve_rho(d, rho, mode, weights=None, num_points=NUM_POINTS,
     for k in range(num_points + 1):
         fb = f1_lo + (k / num_points) * (f1_hi - f1_lo)
         m, f1, tau = build_model(d, rho=rho, mode=mode, f1_bound=fb + F1_SLACK, f1_sense='le')
-        terms = _f2_terms(d, tau, bounds, weights)
-        m.setObjective(quicksum(terms) if terms else f1, GRB.MINIMIZE)
+        obj, is_f2 = _f2_objective(d, f1, tau, bounds, weights, rho)
+        m.setObjective(obj, GRB.MINIMIZE)
         m.optimize()
         if not _is_ok(m.status):
             m.dispose()
             continue
-        f2_val = max(m.ObjVal, 0.0)
+        f2_val = max(m.ObjVal, 0.0) if is_f2 else 0.0
         base = dict(scenario=tag, preset=d['preset'], ncm_variant=d['ncm_variant'], mode=mode,
                     rho=rho, k=k, f1_bound=fb)
         rec = {**base, 'f1': f1.getValue(), 'f2_local': f2_val}
@@ -444,7 +500,8 @@ def global_bounds(df_pareto, impacts=IMPACTS):
 
 
 def add_global_f2(df, weights=None, gb=None, impacts=IMPACTS):
-    """f2 normalised with a reference common to all rho values.
+    """f2 normalised with a reference common to all rho values (reporting scale of figures and Tornado; the
+    optimisation uses the payoff-table references of each rho, tau_bounds_for_rho).
     If gb is None it is computed from df; if given, it is kept fixed (Tornado, scenario sweeps)."""
     weights = weights or BASE_WEIGHTS
     df = df.copy()
@@ -595,6 +652,12 @@ def job_base(args):
     return recs, vrows
 
 
+def job_payoff(args):
+    """Payoff table of the base case: (preset, rho, mode, variant) -> 6 rows (rho > 0)."""
+    preset, rho, mode, variant = args
+    return payoff_table(load_region(preset, variant), rho, mode)
+
+
 def _tornado_point(d, rho, mode, gb, k_ref):
     recs, _, _ = solve_rho(d, rho, mode, tag='tornado')
     if not recs:
@@ -652,16 +715,128 @@ def job_design_sweep(args):
     return rows
 
 
-def _tau_reference(d, rho, mode):
-    m, f1, tau = build_model(d, rho=rho, mode=mode)
-    m.setObjective(f1, GRB.MINIMIZE)
+LFP_FEES = [-2000, -1500, -1200, -1100, -1000, -950, -930, -900, -500, 0]   # USD/t; -2000 = base case
+
+
+def _first_chemistry(packs, available, required):
+    """Chemistry that is used up first: the one whose packs cover the available supply or the whole requirement."""
+    tol = 1e-3 * required
+    full = [a for a in packs if packs[a] >= min(available[a], required) - tol]
+    return 'mixed' if not full else (full[0] if len(full) == 1 else 'both')
+
+
+def job_lfp_fee(args):
+    """Cost optimum (k = 0) for one LFP battery fee, with all other data of the base case:
+    (preset, rho, mode, fee in USD/t) -> row. first_chem compares the packs processed with the supply of the whole
+    system. The *_gap0 columns and first_chem_open_CC (supply of the open centres only) come from min f1 solved with
+    a relative MIP gap of 0, because mixed streams differ little in cost near the fee at which the order changes."""
+    global MIP_GAP
+    preset, rho, mode, fee = args
+    d0 = load_region(preset)
+    d = scale_fee(d0, 'LFP', fee / d0['Fee']['LFP'])
+    r = solve_rho(d, rho, mode, num_points=1, tag='fee_lfp')[0][0]          # k = 0
+    old, MIP_GAP = MIP_GAP, 0.0
+    try:
+        f1_0, r0 = min_f1(d, rho, mode)
+    finally:
+        MIP_GAP = old
+
+    def packs(x):
+        return {a: sum(x[f't_{a}_{j}'] for j in d['J']) / d['M'][a] for a in d['A']}
+    n, n0 = packs(r), packs(r0)
+    supply = {a: sum(d['psi'][a, i] for i in d['I']) for a in d['A']}
+    supply_open = {a: r0['n_CC_open'] * d['psi'][a, d['I'][0]] for a in d['A']}      # all centres are identical
+    need = rho * sum(supply.values())
+    return dict(preset=preset, rho=rho, mode=mode, k=0, fee_LFP=fee, f1=r['f1'], tech=r['tech_config'],
+                packs_NCM=n['NCM'], packs_LFP=n['LFP'], pct_packs_NCM=100 * n['NCM'] / sum(n.values()),
+                n_CC_open=r['n_CC_open'], first_chem=_first_chemistry(n, supply, need),
+                f1_gap0=f1_0, tech_gap0=r0['tech_config'], n_CC_gap0=r0['n_CC_open'],
+                first_chem_open_CC=_first_chemistry(n0, supply_open, sum(n0.values())))
+
+
+FIXED_COSTS = ['ACC_Hydro', 'FCOP_Hydro', 'ACC_Pyro', 'FCOP_Pyro']
+
+
+def job_fixed_cost(args):
+    """Cost optimum (k = 0) with one fixed cost multiplied by a factor and all other data of the base case:
+    (preset, rho, mode, parameter or 'base', factor) -> row. f1_Hydro_only and f1_Pyro_only are the lowest f1 with
+    the other plant closed. Solved with a relative MIP gap of 0, because the two routes can differ little in cost."""
+    global MIP_GAP
+    preset, rho, mode, par, factor = args
+    d = load_region(preset)
+    if par != 'base':
+        key, tech = par.split('_')
+        d = scale_tech(d, key, tech, factor)
+
+    def only(tech):
+        m, f1, _ = build_model(d, rho=rho, mode=mode)
+        for j in d['J']:
+            if j != tech:
+                m._y[j].UB = 0
+        m.setObjective(f1, GRB.MINIMIZE)
+        m.optimize()
+        val = f1.getValue() if _is_ok(m.status) else np.nan
+        m.dispose()
+        return val
+    old, MIP_GAP = MIP_GAP, 0.0
+    try:
+        f1_min, r = min_f1(d, rho, mode)
+        hydro, pyro = only('Hydro'), only('Pyro')
+    finally:
+        MIP_GAP = old
+    return dict(preset=preset, rho=rho, mode=mode, k=0, parameter=par, factor=factor, f1=f1_min, tech=r['tech_config'],
+                f1_Hydro_only=hydro, f1_Pyro_only=pyro, d_Pyro_minus_Hydro=pyro - hydro)
+
+
+# Normalisation references of f2 compared in the SM (Table S15, columns A-D)
+NORMALIZATIONS = {'payoff': 'A: payoff table (used in the paper)',
+                  'paper': 'B: lowest value of each impact and its value at the cost optimum (version 1.1.0)',
+                  'common': 'C: lowest and highest value over all targets of the base case',
+                  'costopt': 'D: zero and the value at the cost optimum'}
+
+
+def _taus(d, rho, mode, target, f1_bound=None):
+    """(impacts, f1) of the solution that minimises f1 (target 'f1') or one impact, with an optional cost bound."""
+    m, f1, tau = build_model(d, rho=rho, mode=mode, f1_bound=f1_bound)
+    m.setObjective(f1 if target == 'f1' else tau[target], GRB.MINIMIZE)
     m.optimize()
-    ref = {e: max(tau[e].X, EPS) for e in d['E']} if _is_ok(m.status) else None
+    if not _is_ok(m.status):
+        m.dispose()
+        raise RuntimeError(f"normalisation references: min {target} not solved ({d['preset']}, rho = {rho})")
+    out = {e: tau[e].X for e in d['E']}, f1.getValue()
     m.dispose()
-    return ref
+    return out
 
 
-def _morris_eval(d, rho, mode, tau_ref):
+def normalization_references(d, rho, mode, norm, gb):
+    """(bounds, weights) of one alternative of NORMALIZATIONS; gb = global bounds of the base case (add_global_f2).
+    With 'paper', an impact whose two references coincide is left out of f2 (weight 0), as in version 1.1.0."""
+    w = dict(BASE_WEIGHTS)
+    if norm == 'payoff':
+        return tau_bounds_for_rho(d, rho, mode), w
+    if norm == 'common':
+        return {e: dict(gb[e]) for e in d['E']}, w
+    ref, f1_min = _taus(d, rho, mode, 'f1')
+    if norm == 'costopt':
+        return {e: {'min': 0.0, 'max': ref[e]} for e in d['E']}, w
+    b = {e: {'min': _taus(d, rho, mode, e)[0][e], 'max': _taus(d, rho, mode, e, f1_min + F1_SLACK)[0][e]} for e in d['E']}
+    for e in d['E']:
+        if abs(b[e]['max'] - b[e]['min']) < EPS:
+            b[e], w[e] = {'min': 0.0, 'max': 1.0}, 0.0
+    return b, w
+
+
+def job_normalization(args):
+    """Pareto front of the base case with one normalisation of f2: (norm, preset, rho, mode, gb) -> records."""
+    norm, preset, rho, mode, gb = args
+    d = load_region(preset)
+    bounds, weights = normalization_references(d, rho, mode, norm, gb)
+    return [dict(r, norm=norm) for r in solve_rho(d, rho, mode, weights=weights, tag='normalization', bounds=bounds)[0]]
+
+
+def _morris_eval(d, rho, mode, bounds):
+    """Cost priority (min f1) and environmental priority (min f2) for one sample. `bounds` are the payoff-table
+    references of the base case for this region and rho, the same for all samples."""
     out = {}
     # cost priority
     m, f1, tau = build_model(d, rho=rho, mode=mode)
@@ -675,7 +850,7 @@ def _morris_eval(d, rho, mode, tau_ref):
     m.dispose()
     # environmental priority
     m, f1, tau = build_model(d, rho=rho, mode=mode)
-    m.setObjective(quicksum(tau[e] / tau_ref[e] for e in d['E']), GRB.MINIMIZE)
+    m.setObjective(quicksum(_f2_terms(d, tau, bounds, BASE_WEIGHTS, rho)), GRB.MINIMIZE)
     m.optimize()
     if _is_ok(m.status):
         k = extract_kpis(m, d, f1)
@@ -698,9 +873,9 @@ def job_morris(args):
     from SALib.sample.morris import sample as morris_sample
     preset, rho, mode, N, levels, seed = args
     d0 = load_region(preset)
-    tau_ref = _tau_reference(d0, rho, mode)
+    bounds = tau_bounds_for_rho(d0, rho, mode)          # base case, fixed for all samples
     Xs = morris_sample(MORRIS_PROBLEM, N=N, num_levels=levels, seed=seed)
-    res = [_morris_eval(apply_factor_vector(d0, v), rho, mode, tau_ref) for v in Xs]
+    res = [_morris_eval(apply_factor_vector(d0, v), rho, mode, bounds) for v in Xs]
     Y = pd.DataFrame(res)
     frames = []
     for col in Y.columns:
@@ -739,9 +914,8 @@ def job_weights(args):
     d = load_region(preset)
     bounds = {}
     for r in RHO_LIST:
-        f1_lo, _ = min_f1(d, r, mode)
-        if f1_lo is not None:
-            bounds[r] = tau_bounds_for_rho(d, r, mode, f1_lo)
+        if r > 0 and min_f1(d, r, mode)[0] is not None:       # nothing is processed at rho = 0
+            bounds[r] = tau_bounds_for_rho(d, r, mode)
     schemes = [(f'{e} @ {lv:.0%}', weight_scheme([e], lv)) for e in IMPACTS for lv in (0.2, 0.4, 0.6, 0.8)]
     schemes += [(f'CO2+Energy @ {lv:.0%} each', weight_scheme(['CO2', 'Energy'], lv)) for lv in (0.3, 0.4)]
     rows = []
@@ -751,8 +925,7 @@ def job_weights(args):
             if r not in bounds:
                 continue
             m, f1, tau = build_model(d, rho=r, mode=mode)
-            terms = _f2_terms(d, tau, bounds[r], w)
-            m.setObjective(quicksum(terms) if terms else f1, GRB.MINIMIZE)
+            m.setObjective(quicksum(_f2_terms(d, tau, bounds[r], w, r)), GRB.MINIMIZE)
             m.optimize()
             if _is_ok(m.status):
                 pm = sum(m._X[a, i, 'Pyro'].X * d['M'][a] for a in d['A'] for i in d['I'])
@@ -775,8 +948,8 @@ def weight_schemes():
 
 
 def job_weights_detail(args):
-    """(preset, mode) -> environmental-priority solution (min f2, no cost cap) for each weighting scheme and rho:
-    technology, processed NCM share, f1 and f2 (f2 with the scheme's weights and the local bounds of that rho)."""
+    """(preset, mode) -> environmental-priority solution (min f2, no cost cap; the cheapest one if several
+    minimise f2, min_f2_least_cost) for each weighting scheme and rho: technology, processed NCM share, f1 and f2 (f2 with the scheme's weights and the local bounds of that rho)."""
     preset, mode = args
     d = load_region(preset)
     rows = []
@@ -784,16 +957,12 @@ def job_weights_detail(args):
         f1_lo, _ = min_f1(d, r, mode)
         if f1_lo is None or r == 0:
             continue
-        b = tau_bounds_for_rho(d, r, mode, f1_lo)
+        b = tau_bounds_for_rho(d, r, mode)
         for name, w in weight_schemes():
-            m, f1, tau = build_model(d, rho=r, mode=mode)
-            terms = _f2_terms(d, tau, b, w)
-            f2 = quicksum(terms) if terms else f1
-            m.setObjective(f2, GRB.MINIMIZE)
-            m.optimize()
-            if not _is_ok(m.status):
-                m.dispose()
+            sol = min_f2_least_cost(d, r, mode, b, w)
+            if sol is None:
                 continue
+            m, f1, f2 = sol
             k = extract_kpis(m, d, f1)
             rows.append(dict(preset=preset, mode=mode, scheme=name, rho=r, tech_config=k['tech_config'],
                              share_proc_NCM=k['share_proc_NCM'], f1=f1.getValue(), f2=f2.getValue(), f1_min=f1_lo))

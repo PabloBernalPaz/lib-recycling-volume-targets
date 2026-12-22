@@ -146,5 +146,42 @@ def make_paper_tables(results_dir):
     (out / 'table3_inventory_recovery_body.tex').write_text(_tex(
         t3, cols, ['Material', 'NCM811', 'LFP', 'NCM Pyro', 'NCM Hydro', 'LFP Pyro', 'LFP Hydro', 'EU 2027', 'EU 2031'],
         [None, '{:.1f}', '{:.1f}', '{:,.0f}', '{:,.0f}', '{:,.0f}', '{:,.0f}', '{:.0f}', '{:.0f}']), encoding='utf-8')
-    print('saved', out / 'table2_parameters.csv', '|', out / 'table3_inventory_recovery.csv')
+    print('saved table2_parameters.csv | table3_inventory_recovery.csv')
     return t2, t3
+
+
+def make_normalization_table(fronts, results_dir):
+    """Table S15 from the records of model.job_normalization: first step k with Pyro (alone or with Hydro) and technology
+    at k = 10 for each normalisation. Writes table_normalization_robustness.csv and its LaTeX body; returns the table."""
+    norms = list(W.NORMALIZATIONS)
+    label = {'Hydro_only': 'Hydro', 'Pyro_only': 'Pyro', 'Both': 'Both'}
+    presets = [p for p in W.PRESETS if p in set(fronts.preset)]
+    rows = []
+    for p in presets:
+        for r in sorted(fronts.rho.unique()):
+            d = dict(preset=p, rho=r)
+            for n in norms:
+                g = fronts[(fronts.norm == n) & (fronts.preset == p) & (fronts.rho == r)].sort_values('k')
+                q = g[g.tech_config.isin(['Pyro_only', 'Both'])]
+                d[f'first_k_Pyro_{n}'] = int(q.k.iloc[0]) if len(q) else None
+                d[f'tech_k10_{n}'] = label[g.tech_config.iloc[-1]]
+            d['all_equal'] = int(len({(str(d[f'first_k_Pyro_{n}']), d[f'tech_k10_{n}']) for n in norms}) == 1)
+            rows.append(d)
+    t = pd.DataFrame(rows)
+    for n in norms:
+        t[f'first_k_Pyro_{n}'] = t[f'first_k_Pyro_{n}'].astype('Int64')
+    out = Path(results_dir)
+    t.to_csv(out / 'table_normalization_robustness.csv', index=False)
+    tex = ['% US/China/Korea x rho; per normalisation: first k with Pyro (alone or with Hydro) and technology at k = 10; -- = Pyro never enters',
+           '% columns: ' + ', '.join(norms) + ' (paper = references of v1.1.0); all with the corrected upper cost bound']
+    for i, x in t.iterrows():
+        new = i == 0 or x.preset != t.preset[i - 1]
+        if new and i:
+            tex.append(r'\midrule')
+        cells = [x.preset if new else '', f'{x.rho:.1f}']
+        for n in norms:
+            k = x[f'first_k_Pyro_{n}']
+            cells += ['--' if pd.isna(k) else str(k), x[f'tech_k10_{n}']]
+        tex.append(' & '.join(cells) + r' \\')
+    (out / 'table_normalization_robustness_body.tex').write_text('\n'.join(tex) + '\n', encoding='utf-8')
+    return t

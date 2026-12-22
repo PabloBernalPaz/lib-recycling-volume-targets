@@ -6,7 +6,7 @@ Fig 3  the three technology configurations at rho = 0.7 (Hydro k = 0, Pyro k = 9
        (a) network, (b) cost decomposition and net f1 per regional parameter set,
        (c) value of material recovered and not recovered
 Fig 4  (a) Tornado over empirical parameters (rho = 0.7, k = 1) + (b) Morris (mean over rho > 0)
-Fig 5  (a) terms of f1 at rho = 0.3, 0.7, 1.0 and k = 0, 5, 10; (b) impacts per category vs rho at k = 0 and k = 10
+Fig 5  impacts per category vs rho at k = 0 and k = 10
 SM     scenario sweeps over design parameters (supply volume, chemistry mix, distances)
 Fig 1 (network schemes) is a drawing and is not generated here.
 """
@@ -56,7 +56,7 @@ def save(fig, name):
     for ext in VECTOR_FORMATS:
         fig.savefig(_OUT['dir'] / f'{stem}.{ext}', bbox_inches='tight')
     plt.close(fig)
-    print('saved', _OUT['dir'] / stem, '(' + ', '.join(VECTOR_FORMATS) + ')')
+    print('saved', stem, '(' + ', '.join(VECTOR_FORMATS) + ')')
 
 
 def save_to(fig, folder, stem, close=True):
@@ -66,7 +66,7 @@ def save_to(fig, folder, stem, close=True):
         fig.savefig(folder / f'{stem}.{ext}', bbox_inches='tight')
     if close:
         plt.close(fig)
-    print('saved', folder / stem, '(' + ', '.join(VECTOR_FORMATS) + ')')
+    print('saved', stem, '(' + ', '.join(VECTOR_FORMATS) + ')')
 
 
 def no_minor(ax, axis='x'):
@@ -104,7 +104,7 @@ def draw_network(ax, v, title):
     for y, i in zip(ys, I):
         on = any(flow.get((i, j, a), 0) > 1e-3 for j in yj for a in CHEM_COLOR)
         ax.add_patch(Circle((xc, y), R, facecolor='#4393c3' if on else 'white', edgecolor=INK, lw=0.7, zorder=3))
-        ax.text(xc, y, i, ha='center', va='center', fontsize=7, color='white' if on else INK, zorder=4)
+        ax.text(xc, y, f'C{i}', ha='center', va='center', fontsize=6.3, color='white' if on else INK, zorder=4)
         for j in yj:
             chems = [a for a in ('NCM', 'LFP') if flow.get((i, j, a), 0) > 1e-3]
             for n_, a in enumerate(chems):
@@ -125,7 +125,7 @@ def draw_network(ax, v, title):
     for l, y in yl.items():
         on = any(zjl.get((j, l), 0) > 1e-3 for j in yj)
         ax.add_patch(Circle((xl, y), R, facecolor='#184f95' if on else 'white', edgecolor=INK, lw=0.7, zorder=3))
-        ax.text(xl, y, l, ha='center', va='center', fontsize=7, color='white' if on else INK, zorder=4)
+        ax.text(xl, y, f'C{l}', ha='center', va='center', fontsize=6.3, color='white' if on else INK, zorder=4)
     ax.set_title(title, fontsize=8, pad=4)
 
 
@@ -407,56 +407,13 @@ def make_paper_figures(results_dir, mode='eq'):
     else:
         print('Fig 4 skipped: Tornado/Morris results missing for mode', MODE)
 
-    # Fig 5: (a) terms of f1 and net f1 for rho = 0.3, 0.7, 1.0 (rows) and k = 0, 5, 10 (hatching), per parameter set;
-    #        (b) impacts per category vs rho at k = 0 and k = 10
-    TERMS5 = [('processing_var', 'Variable processing', '#b2182b'), ('battery_fee', 'Battery fee', '#d6604d'),
-              ('packaging', 'Packaging', '#f4a582'), ('trans_CC_RP', 'Transport CC–RP', '#d9d9d9'),
-              ('trans_RP_CP', 'Transport RP–CP', '#bdbdbd'), ('fixed_ACC', 'Capital (ACC)', '#92c5de'),
-              ('fixed_FCOP', 'Fixed operating (FCOP)', '#4393c3'), ('fixed_CC', 'Collection centers', '#969696'),
-              ('revenue', 'Material revenue', '#2166ac')]
-    XLAB5 = [l for _, l, _ in TERMS5] + [r'Net, $f_1$']
-    RHO5 = [0.3, 0.7, 1.0]
-    K5 = [(0, ''), (5, '////'), (W.NUM_POINTS, 'xxxx')]
+    # Fig 5: impacts per category vs rho at k = 0 and k = 10 (the terms of f1 are in Fig 3b)
     # impacts in readable units: L -> ML, kg -> kt, MJ -> TJ, g -> t
     UNIT5 = {'Water': (1e6, 'Water (ML)'), 'CO2': (1e6, r'CO$_2$ (kt)'), 'Energy': (1e6, 'Energy (TJ)'),
              'NOx': (1e6, r'NO$_x$ (t)'), 'SOx': (1e6, r'SO$_x$ (t)')}
-    fig = plt.figure(figsize=(TEXT_W, 9.0))
-    gs = fig.add_gridspec(2, 1, height_ratios=[2.9, 1], hspace=0.42)
-    top = gs[0].subgridspec(len(RHO5), 3, hspace=0.28, wspace=0.08)
-    bot = gs[1].subgridspec(1, len(W.IMPACTS), wspace=0.55)
-    tax = []
-    bw = 0.8 / len(K5)
-    for ri, r in enumerate(RHO5):
-        for i, reg in enumerate(REGIONS):
-            ax = fig.add_subplot(top[ri, i], sharey=tax[0] if tax else None); tax.append(ax)
-            xs = np.arange(len(TERMS5) + 1)
-            for j, (k, hat) in enumerate(K5):
-                row = par[(par.preset == reg) & (par.k == k) & np.isclose(par.rho, r)].iloc[0]
-                vals = [row[f'cost_{t}_MM'] for t, _, _ in TERMS5] + [row.f1]
-                ax.bar(xs + (j - (len(K5) - 1) / 2) * bw, vals, width=bw,
-                       color=[c for _, _, c in TERMS5] + ['white'], edgecolor=INK, lw=0.4, hatch=hat)
-            ax.axhline(0, color=INK, lw=0.6)
-            ax.axvline(len(TERMS5) - 0.5, color=MUTED, lw=0.5, ls=':')
-            ax.set_xticks(xs); no_minor(ax, 'x'); ax.set_xlim(-0.6, len(TERMS5) + 0.6)
-            if ri == len(RHO5) - 1:
-                ax.set_xticklabels(XLAB5, fontsize=7, rotation=60, ha='right', rotation_mode='anchor')
-            else:
-                ax.tick_params(labelbottom=False)
-            ax.set_title(f'{reg}, $\\rho={r:.1f}$', fontsize=8, pad=3)
-            if i:
-                ax.tick_params(labelleft=False)
-            elif ri == 1:
-                ax.set_ylabel('Term of $f_1$ and net $f_1$ (MM USD yr$^{-1}$)\ncost (+) / revenue ($-$)')
-    from matplotlib.patches import Patch
-    hk = [Patch(facecolor='white', edgecolor=INK, hatch=h, label=f'$k={k}$' + (' (cost priority)' if k == 0 else
-          (' (environmental priority)' if k == W.NUM_POINTS else ''))) for k, h in K5]
-    p_top = tax[0].get_position()
-    fig.legend(handles=hk, loc='lower center', bbox_to_anchor=(0.5, p_top.y1 + 0.022), ncol=3, frameon=False,
-               title='Position on the Pareto front')
+    fig, bax = plt.subplots(1, len(W.IMPACTS), figsize=(TEXT_W, 2.1), gridspec_kw=dict(wspace=0.55))
     KS = [(0, '-', 'o', 'k = 0 (cost priority)'), (W.NUM_POINTS, ':', '^', f'k = {W.NUM_POINTS} (environmental priority)')]
-    bax = []
-    for ai, e in enumerate(W.IMPACTS):
-        ax = fig.add_subplot(bot[0, ai]); bax.append(ax)
+    for ai, (e, ax) in enumerate(zip(W.IMPACTS, bax)):
         div, ulab = UNIT5[e]
         for reg in REGIONS:
             for k, ls, mk, klab in KS:
@@ -467,11 +424,9 @@ def make_paper_figures(results_dir, mode='eq'):
         ax.set_xlabel(r'$\rho$'); ax.set_title(ulab, fontsize=8, pad=3)
         if ai == 0:
             ax.set_ylabel('Impact per year')
-    pb = bax[0].get_position()
     fig.legend(*bax[-1].get_legend_handles_labels(), loc='upper center', ncol=3,
-               bbox_to_anchor=(0.5, pb.y0 - 0.045), title='Regional parameter set and position on the Pareto front')
-    panel_letter(fig, 0.0, p_top.y1 + 0.03, '(a)'); panel_letter(fig, 0.0, pb.y1 + 0.02, '(b)')
-    save(fig, 'fig5_cost_impacts')
+               bbox_to_anchor=(0.5, bax[0].get_position().y0 - 0.17), title='Regional parameter set and position on the Pareto front')
+    save(fig, 'fig5_impacts')
 
 
 def make_design_sweep_figure(results_dir, mode='eq'):
@@ -486,8 +441,9 @@ def make_design_sweep_figure(results_dir, mode='eq'):
     s = pd.read_csv(f, keep_default_na=False, na_values=[''])
     s = s[s.infeasible == 0]
     keys = [sp['key'] for sp in W.DESIGN_SPECS]
-    xlab = {'psi_total': 'Supply volume (multiplier of base)', 'psi_NCM_share': 'NCM811 share of supplied LIB-pack mass',
+    xlab = {'psi_total': 'Availability (multiplier of base)', 'psi_NCM_share': 'NCM811 share of supplied LIB-pack mass',
             'geo_scale': 'Distance scale (multiplier)'}
+    title = {'psi_total': '(a) Battery availability', 'psi_NCM_share': '(b) NCM share', 'geo_scale': '(c) Transport distances'}
     fig, ax = plt.subplots(2, len(keys), figsize=(TEXT_W, 4.2))
     for c, key in enumerate(keys):
         for reg in REGIONS:
@@ -497,13 +453,14 @@ def make_design_sweep_figure(results_dir, mode='eq'):
             for x_, y_, t_ in zip(g.level, g.f1, g.tech):
                 ax[0, c].annotate(CFG.get(t_, t_)[0], (x_, y_), xytext=(0, 5), textcoords='offset points',
                                   ha='center', fontsize=7, color=REGION_COLOR[reg])
-        ax[0, c].set_title(W.FACTOR_SYM[key] + ' (design scenario)', fontsize=8)
+        ax[0, c].set_title(title[key], fontsize=8)
+        ax[0, c].margins(y=0.25)
         ax[1, c].set_xlabel(xlab.get(key, key))
     ax[0, 0].set_ylabel(r'Cost, $f_1$ (MM USD yr$^{-1}$)')
     ax[1, 0].set_ylabel(r'Environmental indicator, $f_2$')
-    fig.suptitle(r'Scenario sweeps over design parameters ($\rho = 0.7$, $k = 1$; letters: H = Hydro, P = Pyro, B = both)',
+    fig.suptitle(r'Structural parameters ($\rho = 0.7$, $k = 1$; letters: H = Hydro, P = Pyro, B = both)',
                  fontsize=8)
     plt.tight_layout()
-    fig.legend(*ax[0, 0].get_legend_handles_labels(), title='EverBatt parameter set', loc='upper center',
+    fig.legend(*ax[0, 0].get_legend_handles_labels(), title='Regional parameter set', loc='upper center',
                bbox_to_anchor=(0.5, 0.0), ncol=3)
     save(fig, f'figS_design_sweeps_{mode}')

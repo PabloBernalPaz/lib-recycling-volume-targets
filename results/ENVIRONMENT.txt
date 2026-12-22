@@ -6,7 +6,7 @@ gurobi: 14.0.0
 QUICK: False
 main_mode: eq
 MIP_GAP: 0.0001
-run_time_s: 41
+run_time_s: 50
 numpy: 2.5.2
 pandas: 3.0.5
 matplotlib: 3.11.1

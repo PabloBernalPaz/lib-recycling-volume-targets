@@ -1,4 +1,4 @@
 preset,points,identical,geq_processes_more,different_technology,max_abs_d_f1_MM,rho_target_not_binding_min,rho_target_not_binding_max
-China,121,58,24,40,9.771869748289784,0.1,0.9
-Korea,121,54,20,44,15.490689655248602,0.1,0.9
-US,121,53,16,41,30.787238322770424,0.1,0.9
+China,121,62,50,6,7.735432592496993,0.1,0.9
+Korea,121,61,49,8,7.666791774316275,0.1,0.9
+US,121,56,47,12,7.537078777701666,0.1,0.9

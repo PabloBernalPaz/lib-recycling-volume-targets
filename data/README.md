@@ -33,9 +33,9 @@ Raw outputs of the EverBatt 2023 runs used to build the tables above (see `tools
 
 Range of every factor of the sensitivity analysis, its type and its sources:
 
-- `empirical`: uncertain real-world parameters (costs, prices, fees, recovery efficiencies, impact factors). Ranges are
+- `empirical`: techno-economic and environmental parameters (costs, prices, fees, recovery efficiencies, impact factors). Ranges are
   literature-based and are used in the Tornado and Morris analyses.
-- `design`: parameters that define the case study (supply volume, chemistry mix, distance scale). They are explored in
+- `design`: structural parameters, which define the case study (supply volume, chemistry mix, distance scale). They are explored in
   scenario sweeps and are not mixed with the uncertainty analysis.
 
 ## `references.csv`
